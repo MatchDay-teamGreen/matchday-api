@@ -33,6 +33,7 @@ dependencies {
 	testAnnotationProcessor 'org.projectlombok:lombok'
 	runtimeOnly 'com.mysql:mysql-connector-j'
 	implementation 'org.flywaydb:flyway-mysql'
+	implementation 'org.springframework.security:spring-security-crypto'
 }
 
 tasks.named('test') {

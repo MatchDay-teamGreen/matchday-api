@@ -3,6 +3,7 @@ package com.matchDay.member.domain;
 import com.matchDay.global.Entity.BaseTimeEntity;
 import com.matchDay.member.domain.enums.MemberStatus;
 import com.matchDay.member.domain.enums.Role;
+import com.matchDay.member.dto.SignupReq;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -45,5 +46,15 @@ public class Member extends BaseTimeEntity {
         this.nickname = nickname;
         this.phone = phone;
     }
+    public static Member of(SignupReq req) {
+        return Member.builder()
+                .email(req.getEmail())
+                .password(req.getPassword())
+                .nickname(req.getNickname())
+                .phone(req.getPhone())
+                .build();
+    }
+
+
 
 }

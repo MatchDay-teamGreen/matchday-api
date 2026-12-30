@@ -13,7 +13,7 @@ public class SignupReq {
     private String email;
     private String password;
     private String checkPassword;
-    private String nickName;
+    private String nickname;
     private String phone;
 
 }
