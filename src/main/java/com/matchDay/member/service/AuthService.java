@@ -1,7 +1,9 @@
 package com.matchDay.member.service;
 
+import com.matchDay.global.exception.BusinessException;
 import com.matchDay.member.domain.Member;
 import com.matchDay.member.dto.SignupReq;
+import com.matchDay.member.exception.AuthErrorCode;
 import com.matchDay.member.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,13 +21,12 @@ public class AuthService {
     @Transactional
     public Long signup(SignupReq request) {
         if (memberRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("이미 사용 중인 이메일입니다.");
+            throw new BusinessException(AuthErrorCode.DUPLICATE_EMAIL);
         } else if (memberRepository.existsByNickname(request.getNickname())) {
-            throw new IllegalArgumentException("이미 사용 중인 닉네임입니다.");
-        } else if(!request.getCheckPassword().equals(request.getPassword())) {
-            throw new IllegalArgumentException("비밀번호가 일치하지않습니다.");
+            throw new BusinessException(AuthErrorCode.DUPLICATE_NICKNAME);
+        } else if (!request.getCheckPassword().equals(request.getPassword())) {
+            throw new BusinessException(AuthErrorCode.PASSWORD_MISMATCH);
         }
-
         String encode = passwordEncoder.encode(request.getPassword());
 
 
