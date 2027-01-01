@@ -15,3 +15,8 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+
+# jwt.secret 은 git에 올리지 않는 application-private.yml 에만 둔다
+jwt:
+  access-token-validity: 30m
+  refresh-token-validity: 14d
